@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>過聆訊後新股推薦｜三家聚焦</title>
+<title>過聆訊後新股推薦｜晶存科技（第一名）</title>
 <style>
   :root {
     --navy: #0f2744; --gold: #d69e2e; --green: #276749; --blue: #2b6cb0;
@@ -28,90 +28,34 @@
   }
   .hero h1 { font-size: 24px; margin-bottom: 6px; }
   .hero .sub { opacity: .85; font-size: 13px; margin-bottom: 18px; }
-  .hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 700px) { .hero-cards { grid-template-columns: 1fr; } }
+  .hero-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .hero-card {
-    background: rgba(255,255,255,.1); border-radius: 12px; padding: 16px;
-    border: 1px solid rgba(255,255,255,.15); cursor: pointer;
-    transition: background .2s, transform .15s; color: inherit;
+    background: rgba(255,255,255,.12); border-radius: 12px; padding: 18px;
+    border: 1px solid rgba(255,255,255,.2); color: inherit;
     display: block; text-align: left; width: 100%; font-family: inherit;
   }
-  .hero-card:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
-  .hero-card.active { background: rgba(255,255,255,.22); box-shadow: 0 0 0 2px rgba(251,211,141,.5); }
-  .hero-card .stars { color: var(--gold); font-size: 17px; letter-spacing: 1px; }
-  .hero-card .name { font-weight: 700; font-size: 16px; margin: 6px 0 4px; }
-  .hero-card .tag { font-size: 12px; opacity: .85; }
+  .hero-card .stars { color: var(--gold); font-size: 18px; letter-spacing: 1px; }
+  .hero-card .name { font-weight: 700; font-size: 18px; margin: 6px 0 4px; }
+  .hero-card .tag { font-size: 13px; opacity: .9; }
   .hero-card .fund { margin-top: 10px; font-size: 13px; }
   .hero-card .fund b { color: #fbd38d; }
-  .hero-card .vote-sum {
-    margin-top: 12px; padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,.18);
-    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 14px;
-  }
-  .vote-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: rgba(0,0,0,.28); border-radius: 999px;
-    padding: 5px 12px; font-weight: 700; font-variant-numeric: tabular-nums;
-  }
-  .vote-pill.up { color: #9ae6b4; }
-  .vote-pill.down { color: #feb2b2; }
-  .hero-card .hint { font-size: 11px; opacity: .65; margin-top: 10px; }
-  .vote-how {
-    background: #fffbeb; border: 1px solid #f6e05e; border-radius: 10px;
-    padding: 12px 14px; margin-bottom: 16px; font-size: 13px;
-    text-align: left; color: #744210;
-  }
-  .ipo-panel {
-    background: var(--card); border-radius: 16px; margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid var(--border); overflow: hidden;
-  }
-  .ipo-panel-head {
-    width: 100%; display: flex; align-items: center; gap: 12px;
-    padding: 16px 18px; background: #fff; border: 0; cursor: pointer;
-    font-family: inherit; text-align: left; color: inherit;
-  }
-  .ipo-panel-head:hover { background: #f7fafc; }
-  .ipo-panel.open .ipo-panel-head { border-bottom: 1px solid var(--border); }
-  .ipo-panel-head .chev { margin-left: auto; font-size: 18px; color: var(--gray); transition: transform .2s; flex-shrink: 0; }
-  .ipo-panel.open .ipo-panel-head .chev { transform: rotate(180deg); }
-  .ipo-panel-head .title-wrap { flex: 1; min-width: 0; }
-  .ipo-panel-head h2 {
-    font-size: 17px; color: var(--navy); margin: 0 0 4px;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-  }
-  .ipo-panel-head .one-liner { font-size: 12.5px; color: var(--gray); margin: 0; }
-  .ipo-panel-body { display: none; padding: 8px 22px 22px; }
-  .ipo-panel.open .ipo-panel-body { display: block; }
   .badge {
     display: inline-block; background: #edf2f7; color: var(--navy);
     font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600;
   }
   .badge.green { background: #c6f6d5; color: #276749; }
   .badge.blue { background: #bee3f8; color: #2b6cb0; }
-  .vote-widget {
-    background: #f8fafc; border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px 16px; margin: 12px 0 16px;
+  .badge.gold { background: #fefcbf; color: #744210; }
+  .section {
+    background: var(--card); border-radius: 16px; padding: 24px 22px;
+    margin-bottom: 16px; border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
   }
-  .vote-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .vbtn {
-    border: 1.5px solid #e2e8f0; background: #fff; border-radius: 999px;
-    padding: 10px 18px; min-height: 44px; font-size: 15px; font-family: inherit;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    color: var(--navy); transition: all .15s; touch-action: manipulation; user-select: none;
+  .section h2 {
+    font-size: 18px; color: var(--navy); border-left: 4px solid var(--gold);
+    padding-left: 12px; margin-bottom: 12px;
   }
-  .vbtn:active { transform: scale(.97); }
-  .vbtn:disabled { opacity: .55; cursor: not-allowed; }
-  .vbtn.up.on { background: #c6f6d5; border-color: #68d391; color: #276749; font-weight: 700; }
-  .vbtn.down.on { background: #fed7d7; border-color: #fc8181; color: #c53030; font-weight: 700; }
-  .vote-status { font-size: 13px; color: var(--gray); }
-  .vote-status b { color: var(--navy); }
-  .meter { margin-top: 8px; }
-  .meter-labels { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
-  .meter-labels .u { color: #276749; font-weight: 600; }
-  .meter-labels .d { color: #c53030; font-weight: 600; }
-  .meter-track { height: 10px; border-radius: 999px; background: #fed7d7; overflow: hidden; display: flex; }
-  .meter-up { height: 100%; background: #48bb78; transition: width .35s ease; }
-  .section-inner h3 { font-size: 14px; color: var(--navy); margin: 16px 0 8px; font-weight: 700; }
+  .section h3 { font-size: 14px; color: var(--navy); margin: 18px 0 8px; font-weight: 700; }
   .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 16px; }
   @media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
   .kpi {
@@ -123,532 +67,196 @@
   ul.clean { list-style: none; padding: 0; }
   ul.clean li { padding: 5px 0 5px 16px; position: relative; font-size: 13.5px; text-align: left; }
   ul.clean li::before { content: "•"; position: absolute; left: 2px; color: var(--gold); font-weight: 700; }
+  ul.clean li.risk::before { color: #c53030; }
   ul.clean li b { color: var(--navy); }
   .risk { color: #c53030; }
-  .meta-line { font-size: 13.5px; text-align: left; }
+  .meta-line { font-size: 13.5px; text-align: left; margin: 4px 0; }
   .link a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #bee3f8; }
   .peer-box {
     background: #f0fff4; border: 1px solid #9ae6b4; border-radius: 12px;
-    padding: 14px 16px; margin-top: 14px; text-align: left;
+    padding: 16px 18px; margin-top: 16px; text-align: left;
   }
   .peer-box.blue { background: #ebf8ff; border-color: #90cdf4; }
-  .peer-box h4 { font-size: 13.5px; margin-bottom: 6px; color: var(--navy); }
+  .peer-box h4 { font-size: 14px; margin-bottom: 6px; color: var(--navy); }
   .peer-box > p { font-size: 12.5px; color: var(--gray); margin-bottom: 10px; }
-  .peer-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+  .peer-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
   .peer-table th, .peer-table td {
-    border: 1px solid #e2e8f0; padding: 7px 10px; text-align: left; vertical-align: top;
+    border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top;
   }
   .peer-table th { background: #edf2f7; font-weight: 600; }
-  .section {
-    background: var(--card); border-radius: 16px; padding: 24px 22px;
-    margin-bottom: 20px; border: 1px solid var(--border);
+  .peer-table td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .note {
+    background: #fffbeb; border: 1px solid #f6e05e; border-radius: 10px;
+    padding: 12px 14px; margin: 14px 0; font-size: 13px; color: #744210;
   }
-  .section h2 {
-    font-size: 18px; color: var(--navy); border-left: 4px solid var(--gold);
-    padding-left: 12px; margin-bottom: 8px;
-  }
-  .other-item {
-    display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border);
-    font-size: 13.5px; text-align: left; align-items: flex-start; flex-wrap: wrap;
-  }
-  .other-item:last-child { border-bottom: none; }
-  .other-item .num {
-    width: 28px; height: 28px; border-radius: 50%; background: #edf2f7; color: var(--navy);
-    font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .other-item .body { flex: 1; min-width: 180px; }
-  .other-item .cname { font-weight: 700; color: var(--navy); }
-  .other-item .cinfo { color: var(--gray); font-size: 12.5px; margin-top: 2px; }
-  .other-item .cinfo a { color: var(--blue); }
-  .other-vote {
-    display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
-    flex-shrink: 0; margin-left: auto;
-  }
-  .other-vote .ov-btns { display: flex; gap: 6px; }
-  .ovbtn {
-    border: 1px solid #e2e8f0; background: #fff; border-radius: 999px;
-    padding: 6px 10px; font-size: 12px; font-family: inherit; cursor: pointer;
-    color: var(--navy); touch-action: manipulation; user-select: none; min-height: 36px;
-  }
-  .ovbtn:active { transform: scale(.97); }
-  .ovbtn.up.on { background: #c6f6d5; border-color: #68d391; color: #276749; font-weight: 700; }
-  .ovbtn.down.on { background: #fed7d7; border-color: #fc8181; color: #c53030; font-weight: 700; }
-  .other-vote .ov-sum { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--gray); }
-  .other-vote .ov-sum b.u { color: #276749; }
-  .other-vote .ov-sum b.d { color: #c53030; }
   .footer {
     text-align: center; font-size: 12px; color: #718096;
     margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border);
   }
-  .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-    background: #0f2744; color: #fff; padding: 12px 20px; border-radius: 999px;
-    font-size: 14px; z-index: 9999; box-shadow: 0 4px 16px rgba(0,0,0,.25); max-width: 90%;
-  }
-  .conn-bar {
-    font-size: 12px; color: #744210; background: #fffbeb; border: 1px solid #f6e05e;
-    border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; display: none;
-  }
-  .conn-bar.show { display: block; }
-  .conn-bar.err { background: #fff5f5; border-color: #feb2b2; color: #9b2c2c; }
-  .loading { text-align: center; padding: 40px; color: var(--gray); }
+  .one-liner { font-size: 13.5px; color: var(--gray); margin-bottom: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="brand">輝立証劵新股部</div>
-  <div class="meta" id="topMeta">過聆訊後新股推薦</div>
+  <div class="meta" id="topMeta">過聆訊後新股推薦 · 2026年12月</div>
 </div>
 <div class="wrap">
-  <div id="connBar" class="conn-bar">正在載入…</div>
-  <div id="app" class="loading">載入公司資料中…</div>
+
+  <div class="hero">
+    <h1>過聆訊後新股推薦</h1>
+    <div class="sub">精選聚焦 · 晶存科技列為第一名 ｜ 數據來源：港交所聆訊後資料集</div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="stars">★★★★★</div>
+        <div class="name">1 晶存科技（Rayson）</div>
+        <div class="tag">獨立嵌入式存儲 · 2025年出貨量全球獨立廠商第一</div>
+        <div class="fund">2026H1 收入 <b>120.2 億</b> · 淨利 <b>40.3 億</b> · 毛利率 <b>42.1%</b></div>
+        <div class="tag-row" style="margin-top:12px;">
+          <span class="badge green">五星首推</span>
+          <span class="badge gold">存儲週期高彈性</span>
+          <span class="badge blue">AI 終端受益</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>定位說明：</b>晶存科技為「買晶圓／顆粒 → 自研主控 + 封測 → 嵌入式成品」的獨立模組／方案商，非晶圓製造原廠。本輪業績爆發主要來自 DRAM 價格上漲與 AI 終端需求，週期彈性極高，但供應商集中與存貨壓力同步放大。
+  </div>
+
+  <!-- 主推薦詳情 -->
+  <div class="section">
+    <h2>1 晶存科技　<span class="badge green">★★★★★</span>　<span class="badge">深圳市晶存科技股份有限公司</span></h2>
+    <p class="one-liner">中國內地領先的獨立嵌入式存儲器廠商。按2025年出貨量計，全球獨立嵌入式存儲廠商第一（市佔約8.8%）；按收入計全球獨立廠商第六、中國內地第四。</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="label">2026H1 收入</div><div class="val up">120.2 億</div></div>
+      <div class="kpi"><div class="label">2026H1 淨利</div><div class="val up">40.32 億</div></div>
+      <div class="kpi"><div class="label">2026H1 毛利率</div><div class="val up">42.1%</div></div>
+      <div class="kpi"><div class="label">2026H1 淨利率</div><div class="val up">33.6%</div></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="label">2025 全年收入</div><div class="val">59.2 億</div></div>
+      <div class="kpi"><div class="label">2025 全年淨利</div><div class="val">8.80 億</div></div>
+      <div class="kpi"><div class="label">2025 毛利率</div><div class="val">22.5%</div></div>
+      <div class="kpi"><div class="label">最大供應商佔比</div><div class="val risk">82.6%</div></div>
+    </div>
+
+    <h3>市場地位</h3>
+    <ul class="clean">
+      <li>弗若斯特沙利文：2025年按<strong>出貨量</strong>，全球嵌入式存儲獨立廠商<strong>第一</strong>（約8.8%市佔）</li>
+      <li>2025年按<strong>收入</strong>，全球獨立廠商第六、中國內地第四</li>
+      <li>產品線覆蓋 DRAM（DDR／LPDDR）、NAND（eMMC／UFS）、多芯片封裝（eMCP／uMCP／ePOP），另有 SSD 與內存條</li>
+      <li>子公司妙存科技具備 NAND 主控芯片自研能力（專精特新「小巨人」）</li>
+      <li>品牌：RAYSON®、ARTMEM®；終端應用涵蓋手機、筆電、平板、智慧家居、可穿戴、AI 終端等</li>
+    </ul>
+
+    <h3>核心優勢</h3>
+    <ul class="clean">
+      <li><b>週期彈性極強</b>：2026H1 收入同比 +483%、淨利約 40 億，毛利率由 2023 年 8.9% 拉升至 42.1%，充分吃到本輪存儲漲價與 AI 需求</li>
+      <li><b>出貨量領先</b>：獨立廠商出貨量第一，客戶與渠道基礎較厚，LPDDR 等產品在消費電子有明顯份額</li>
+      <li><b>主控自研</b>：eMMC／UFS 主控自研，eMCP／ePOP 可整合 DRAM，方案完整度高於純貿易型模組商</li>
+      <li><b>產品結構向 DRAM 傾斜</b>：2026H1 DRAM 產品佔嵌入式存儲收入約 74.9%，本輪漲價受益最大</li>
+      <li><b>募資用途清晰</b>：擬投向 AI 高性能 DRAM、主控升級、測試基地、車規／工規產品，貼合產業升級方向</li>
+    </ul>
+
+    <h3>主要風險（務必看清）</h3>
+    <ul class="clean">
+      <li class="risk"><b>供應商高度集中</b>：2026H1 最大單一供應商採購佔比 82.6%，前五大合計 93.1%。供應中斷或議價能力弱將直接影響毛利與交付</li>
+      <li class="risk"><b>存貨規模巨大</b>：2026年6月末存貨約 121.6 億元，佔流動資產約 86%。若存儲價格回落，減值與現金流壓力顯著</li>
+      <li class="risk"><b>經營現金流流出</b>：2026H1 經營活動現金淨流出約 28 億，業務擴張與備貨同步消耗現金</li>
+      <li class="risk"><b>純週期生意屬性</b>：無自有晶圓產能，利潤高度依賴顆粒價格與終端需求，下行週期毛利率可快速壓縮（歷史低點僅約 9%）</li>
+      <li class="risk"><b>客戶集中與應收風險</b>：五大客戶佔比仍有一定集中度，下游去庫或延遲付款會放大波動</li>
+      <li class="risk"><b>上市後流通與估值</b>：擬發行 H 股規模相對有限，同時有境內股份全流通安排，需關注解禁與定價情緒</li>
+    </ul>
+
+    <h3>保薦人 · 資料來源</h3>
+    <p class="meta-line"><b>聯席保薦人：</b>招商證券（香港）有限公司、國泰君安融資有限公司</p>
+    <p class="meta-line link"><a href="https://www1.hkexnews.hk/app/sehk/2026/108385/documents/sehk26112501531_c.pdf" target="_blank" rel="noopener">聆訊後資料集（港交所披露易）</a></p>
+    <p class="meta-line" style="font-size:12px;color:var(--gray);">實際控制人：文建偉（執行董事、董事長兼總經理）</p>
+
+    <!-- 同行對比 -->
+    <div class="peer-box blue">
+      <h4>同行對比：晶存科技 vs 兆易創新（GigaDevice，603986.SH）</h4>
+      <p>兩者都受惠於存儲週期與 AI，但商業模式、產業位置與風險結構明顯不同。下表為簡要對照，供打新／配置時區分。</p>
+      <table class="peer-table">
+        <thead>
+          <tr>
+            <th style="width:22%">維度</th>
+            <th>晶存科技（擬上市）</th>
+            <th>兆易創新（已上市）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>產業位置</td>
+            <td>獨立嵌入式存儲<strong>模組／方案商</strong><br>買晶圓／顆粒 → 主控 + 封測 → 成品</td>
+            <td>上游<strong>芯片設計原廠</strong>（Fabless）<br>NOR／利基 DRAM 設計 + 代工</td>
+          </tr>
+          <tr>
+            <td>核心產品</td>
+            <td>DDR／LPDDR、eMMC／UFS、eMCP／ePOP 等嵌入式成品</td>
+            <td>NOR Flash（全球前列）、利基型 DRAM、MCU、模擬</td>
+          </tr>
+          <tr>
+            <td>DRAM 角色</td>
+            <td>2026H1 佔嵌入式收入約 75%，本輪漲價最大受益者之一</td>
+            <td>利基 DRAM 為重要增長引擎；與長鑫合作代工，目標擴大國產利基份額</td>
+          </tr>
+          <tr>
+            <td>技術壁壘</td>
+            <td>主控自研 + 固件 + 封測工藝；仍高度依賴上游晶圓供應</td>
+            <td>芯片設計能力更強；NOR 與 MCU 有長期客戶與認證護城河</td>
+          </tr>
+          <tr>
+            <td>週期彈性</td>
+            <td><strong>極高</strong>（價格上行時利潤暴增，下行時毛利可快速回落）</td>
+            <td>中高（產品線更分散，NOR＋MCU 可部分對沖）</td>
+          </tr>
+          <tr>
+            <td>主要風險</td>
+            <td>供應商集中（單一最高 82%+）、存貨過重、現金流與減值</td>
+            <td>代工產能與價格、利基 DRAM 競爭、研發投入持續性</td>
+          </tr>
+          <tr>
+            <td>適合投資者</td>
+            <td>看好本輪存儲景氣延續、能承受高波動與打新破發風險者</td>
+            <td>偏好已上市、產品線較均衡、有 NOR／MCU 基本盤的投資者</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;font-size:12px;color:var(--gray);">
+        簡要結論：晶存 = 「高 beta 嵌入式存儲模組商」；兆易 = 「設計原廠 + 利基 DRAM 平台」。兩者不直接同業競爭，但同處存儲大週期，可作為風險收益特徵的對照參考。
+      </p>
+    </div>
+  </div>
+
+  <!-- 打新建議 -->
+  <div class="section">
+    <h2>打新建議（精簡）</h2>
+    <ul class="clean">
+      <li><b>★★★★★ 晶存科技</b>：本輪存儲景氣下業績與毛利率彈性極強，出貨量領先、主控自研加分。適合能接受「高波動 + 供應商／存貨風險」的積極配置。建議重點關注最終定價、募資規模與上市後解禁安排。</li>
+    </ul>
+    <div class="note" style="margin-top:14px;">
+      <b>風險提示：</b>以上僅供內部參考，不構成任何投資建議。港股打新存在破發、流動性不足與定價不及預期風險。存儲行業週期性強，歷史毛利率可從雙位數快速回落至個位數。請以正式招股章程及自身風險承受能力為準。
+    </div>
+  </div>
+
   <div class="footer">
-    輝立証劵新股部 ｜ 數據來源：港交所聆訊後資料集<br>
-    內容由後台維護 · 投票全組可見
+    輝立証劵新股部 ｜ 數據來源：港交所聆訊後資料集（2026年11月25日刊發）及公開報道<br>
+    晶存科技設為第一名 · 同行對比僅供參考 · 內容由人工整理
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-window.CMS_CONFIG = {
-  url: "https://dqvqtmdnuzryowktbtgt.supabase.co",
-  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdnF0bWRudXpyeW93a3RidGd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NTEzOTgsImV4cCI6MjEwODIyNzM5OH0.PWvX7llsDDSOd5DdA7NtGwAW14jD34dj1aRpk7m-YPk"
-};
-(function (root) {
-  function client() {
-    if (!root.CMS_CONFIG || !root.CMS_CONFIG.url || !root.CMS_CONFIG.key) {
-      throw new Error("找不到資料庫設定");
-    }
-    if (!root.supabase || !root.supabase.createClient) {
-      throw new Error("資料庫程式沒有載入。請重新下載這一個 HTML 再上傳。");
-    }
-    if (!root.__cmsClient) {
-      root.__cmsClient = root.supabase.createClient(root.CMS_CONFIG.url, root.CMS_CONFIG.key, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false,
-          lock: function (_name, _acquireTimeout, fn) { return fn(); }
-        }
-      });
-    }
-    return root.__cmsClient;
-  }
-  function sleep(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms); });
-  }
-  function retryable(err) {
-    var msg = String((err && (err.message || err.details)) || err || "");
-    if (/JWT|permission|violates|duplicate|check constraint|invalid input|PGRST202|Could not find the function/i.test(msg)) return false;
-    return /fetch|network|timeout|Failed to fetch|502|503|504|429|schema cache|Load failed|ECONN/i.test(msg) || !msg;
-  }
-  async function run(fn) {
-    var last = { error: new Error("資料庫沒有回應") };
-    for (var i = 0; i < 3; i++) {
-      try {
-        var res = await fn(client());
-        if (res && res.error) {
-          last = res;
-          if (!retryable(res.error) || i === 2) return res;
-        } else {
-          return res || { data: null, error: null };
-        }
-      } catch (e) {
-        last = { data: null, error: e };
-        if (!retryable(e) || i === 2) return last;
-      }
-      await sleep(350 * Math.pow(2, i));
-    }
-    return last;
-  }
-  root.CmsDb = { client: client, run: run };
-})(window);
-</script>
-<script>
-(function () {
-  var MY_STORE = "ipo_my_vote_cms_v1";
-  var CACHE_KEY = "ipo_companies_cache_v1";
-  if (!window.CmsDb) {
-    document.getElementById("app").textContent = "這個 HTML 不完整。請在後台按「下載公開頁 HTML」，只把那一個檔案上傳到 GitHub Pages。";
-    return;
-  }
-
-  var companies = [];
-  var counts = {};
-  var busy = false;
-  var bar = document.getElementById("connBar");
-
-  function setBar(msg, isErr) {
-    if (!bar) return;
-    bar.textContent = msg || "";
-    if (!msg) { bar.classList.remove("show"); bar.classList.remove("err"); return; }
-    bar.classList.add("show");
-    if (isErr) bar.classList.add("err"); else bar.classList.remove("err");
-  }
-
-  function loadMy() {
-    try { return JSON.parse(localStorage.getItem(MY_STORE) || "{}"); } catch (e) { return {}; }
-  }
-  function saveMy(o) {
-    try { localStorage.setItem(MY_STORE, JSON.stringify(o)); } catch (e) {}
-  }
-  function toast(msg) {
-    var old = document.querySelector(".toast");
-    if (old) old.remove();
-    var t = document.createElement("div");
-    t.className = "toast";
-    t.textContent = msg;
-    document.body.appendChild(t);
-    setTimeout(function () { t.remove(); }, 1800);
-  }
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  function safeUrl(url) {
-    var u = String(url || "").trim();
-    if (!/^https?:\/\//i.test(u) || /[\s"'<>]/.test(u)) return "";
-    return u;
-  }
-
-  function bullets(arr, risk) {
-    if (!arr || !arr.length) return "";
-    return "<ul class=\"clean\">" + arr.map(function (t) {
-      return "<li" + (risk ? " class=\"risk\"" : "") + ">" + esc(t) + "</li>";
-    }).join("") + "</ul>";
-  }
-
-  function renderPeer(peer, blue) {
-    if (!peer || !peer.title) return "";
-    var h = "<div class=\"peer-box" + (blue ? " blue" : "") + "\"><h4>" + esc(peer.title) + "</h4>";
-    if (peer.note) h += "<p>" + esc(peer.note) + "</p>";
-    if (peer.headers && peer.rows) {
-      h += "<table class=\"peer-table\"><tr>";
-      peer.headers.forEach(function (x) { h += "<th>" + esc(x) + "</th>"; });
-      h += "</tr>";
-      peer.rows.forEach(function (row) {
-        h += "<tr>";
-        row.forEach(function (cell, i) {
-          var span = (row.length === 2 && i === 1 && peer.headers.length === 3) ? "" : "";
-          if (row.length === 1) h += "<td colspan=\"" + peer.headers.length + "\">" + esc(cell) + "</td>";
-          else h += "<td>" + esc(cell) + "</td>";
-        });
-        h += "</tr>";
-      });
-      h += "</table>";
-    }
-    h += "</div>";
-    return h;
-  }
-
-  function renderPage() {
-    var tops = companies.filter(function (c) { return c.tier === "top"; });
-    var others = companies.filter(function (c) { return c.tier === "other"; });
+  (function () {
     var today = new Date();
     var ds = today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
-    document.getElementById("topMeta").textContent = "過聆訊後新股推薦 · " + ds;
-
-    var html = "";
-    html += "<div class=\"hero\" id=\"overview\">";
-    html += "<h1>過聆訊後新股推薦</h1>";
-    html += "<div class=\"sub\">精選三家 · 點擊卡片展開詳情 ｜ 數據來源：港交所聆訊後資料集</div>";
-    if (!tops.length) html += "<p class=\"sub\">暫無精選三家。下方簡表仍可查看，可在後台把公司設為 top。</p>";
-    html += "<div class=\"hero-cards\">";
-    tops.forEach(function (c, i) {
-      html += "<button type=\"button\" class=\"hero-card\" data-open=\"" + esc(c.id) + "\" id=\"hero-" + esc(c.id) + "\">";
-      html += "<div class=\"stars\">" + esc(c.stars || "") + "</div>";
-      html += "<div class=\"name\">" + (i + 1) + " " + esc(c.name_zh) + "</div>";
-      html += "<div class=\"tag\">" + esc(c.tagline || "") + "</div>";
-      html += "<div class=\"fund\">預計集資 <b>" + esc(c.fund_text || "") + "</b></div>";
-      html += "<div class=\"vote-sum\" data-sum=\"" + esc(c.id) + "\"><span class=\"vote-pill up\">🐮 0</span><span class=\"vote-pill down\">🐻 0</span></div>";
-      html += "<div class=\"hint\">▼ 點擊展開全部詳情</div></button>";
-    });
-    html += "</div></div>";
-
-    html += "<div class=\"vote-how\"><b>投票互動：</b>前三詳情與下方簡表均可撳 <b>📈 升</b>／<b>📉 跌</b>；票數全組可見。再撳可取消。</div>";
-
-    tops.forEach(function (c, i) {
-      var badgeClass = (c.stars || "").indexOf("★★★★★") === 0 ? "green" : "blue";
-      html += "<div class=\"ipo-panel\" id=\"panel-" + esc(c.id) + "\">";
-      html += "<button type=\"button\" class=\"ipo-panel-head\" data-open=\"" + esc(c.id) + "\">";
-      html += "<div class=\"title-wrap\"><h2>" + (i + 1) + " " + esc(c.name_zh);
-      html += " <span class=\"badge " + badgeClass + "\">" + esc(c.stars || "") + "</span>";
-      if (c.badge_extra) html += " <span class=\"badge\">" + esc(c.badge_extra) + "</span>";
-      html += "</h2><p class=\"one-liner\">" + esc(c.one_liner || "") + "</p></div>";
-      html += "<span class=\"chev\">▼</span></button>";
-      html += "<div class=\"ipo-panel-body section-inner\">";
-      html += "<div class=\"vote-widget\" data-company=\"" + esc(c.id) + "\">";
-      html += "<div class=\"vote-actions\">";
-      html += "<button type=\"button\" class=\"vbtn up\" data-side=\"up\">📈 升</button>";
-      html += "<button type=\"button\" class=\"vbtn down\" data-side=\"down\">📉 跌</button>";
-      html += "<span class=\"vote-status\" data-status></span></div>";
-      html += "<div class=\"meter\"><div class=\"meter-labels\">";
-      html += "<span class=\"u\" data-lab-up>📈 升 0% (0)</span>";
-      html += "<span class=\"d\" data-lab-down>📉 跌 0% (0)</span></div>";
-      html += "<div class=\"meter-track\"><div class=\"meter-up\" data-meter style=\"width:50%\"></div></div></div></div>";
-
-      var kpis = c.kpis_json || [];
-      if (kpis.length) {
-        html += "<div class=\"kpi-row\">";
-        kpis.forEach(function (k) {
-          html += "<div class=\"kpi\"><div class=\"label\">" + esc(k.label) + "</div>";
-          html += "<div class=\"val" + (k.up ? " up" : "") + "\">" + esc(k.value) + "</div></div>";
-        });
-        html += "</div>";
-      }
-      if (c.position_json && c.position_json.length) {
-        html += "<h3>市場地位</h3>" + bullets(c.position_json);
-      }
-      if (c.pros_json && c.pros_json.length) {
-        html += "<h3>核心優勢</h3>" + bullets(c.pros_json);
-      }
-      if (c.risks_json && c.risks_json.length) {
-        html += "<h3>主要風險</h3>" + bullets(c.risks_json, true);
-      }
-      html += "<h3>保薦人 · 聆訊後資料集</h3>";
-      html += "<p class=\"meta-line\"><b>" + esc(c.sponsors || "見披露易") + "</b></p>";
-      if (c.phip_url) {
-        var link = safeUrl(c.phip_url);
-        if (link) html += "<p class=\"link meta-line\" style=\"margin-top:4px;\"><a href=\"" + esc(link) + "\" target=\"_blank\" rel=\"noopener\">聆訊後資料集 / 披露易</a></p>";
-      }
-      html += renderPeer(c.peer_json, i === 2);
-      html += "</div></div>";
-    });
-
-    html += "<div class=\"section\" id=\"others\"><h2>其他過聆訊公司（簡表）</h2>";
-    html += "<p style=\"font-size:12.5px;color:var(--gray);margin-bottom:10px;text-align:left;\">亦可撳 📈／📉 投票；票數全組可見。</p>";
-    others.forEach(function (c, i) {
-      html += "<div class=\"other-item\"><div class=\"num\">" + (i + 1) + "</div>";
-      html += "<div class=\"body\"><div class=\"cname\">" + esc(c.name_zh) + "</div>";
-      html += "<div class=\"cinfo\">" + esc(c.tagline || "");
-      if (c.fund_text) html += " · 集資 <b>" + esc(c.fund_text) + "</b>";
-      if (c.sponsors) html += " · " + esc(c.sponsors);
-      var otherLink = safeUrl(c.phip_url);
-      if (otherLink) html += " · <a href=\"" + esc(otherLink) + "\" target=\"_blank\" rel=\"noopener\">資料連結</a>";
-      html += "</div></div>";
-      html += "<div class=\"other-vote\" data-ov=\"" + esc(c.id) + "\">";
-      html += "<div class=\"ov-btns\">";
-      html += "<button type=\"button\" class=\"ovbtn up\" data-company=\"" + esc(c.id) + "\" data-side=\"up\">📈</button>";
-      html += "<button type=\"button\" class=\"ovbtn down\" data-company=\"" + esc(c.id) + "\" data-side=\"down\">📉</button>";
-      html += "</div><div class=\"ov-sum\" data-ov-sum=\"" + esc(c.id) + "\">🐮 <b class=\"u\">0</b> · 🐻 <b class=\"d\">0</b></div></div></div>";
-    });
-    html += "</div>";
-
-    html += "<div class=\"section\"><h2>打新建議（精簡）</h2><ul class=\"clean\">";
-    tops.forEach(function (c) {
-      html += "<li><b>" + esc(c.stars || "") + "</b> " + esc(c.name_zh) + "：" + esc(c.one_liner || c.tagline || "") + "</li>";
-    });
-    html += "</ul>";
-    html += "<p style=\"margin-top:12px;font-size:12.5px;color:var(--gray);text-align:left;\">注：僅供參考，不構成投資建議。港股打新存在破發風險。</p></div>";
-
-    document.getElementById("app").innerHTML = html;
-    bindUI();
-    paint();
-  }
-
-  function paint() {
-    var my = loadMy();
-    companies.forEach(function (c) {
-      var k = c.id;
-      var ct = counts[k] || { up: 0, down: 0 };
-      var up = ct.up || 0, down = ct.down || 0, total = up + down;
-      var upPct = total ? Math.round((up / total) * 100) : 0;
-      var hero = document.querySelector('[data-sum="' + k + '"]');
-      if (hero) {
-        hero.innerHTML = '<span class="vote-pill up">🐮 ' + up + '</span><span class="vote-pill down">🐻 ' + down + '</span>';
-      }
-      var w = document.querySelector('.vote-widget[data-company="' + k + '"]');
-      if (w) {
-        var labUp = w.querySelector("[data-lab-up]");
-        var labDown = w.querySelector("[data-lab-down]");
-        var meter = w.querySelector("[data-meter]");
-        var status = w.querySelector("[data-status]");
-        if (labUp) labUp.textContent = "📈 升 " + upPct + "% (" + up + ")";
-        if (labDown) labDown.textContent = "📉 跌 " + (total ? 100 - upPct : 0) + "% (" + down + ")";
-        if (meter) meter.style.width = (total ? upPct : 50) + "%";
-        w.querySelectorAll(".vbtn").forEach(function (btn) {
-          btn.classList.remove("on");
-          if (my[k] && btn.getAttribute("data-side") === my[k]) btn.classList.add("on");
-        });
-        if (status) {
-          if (my[k] === "up") status.innerHTML = "你已投：<b>升</b> · 全組共 " + total + " 票";
-          else if (my[k] === "down") status.innerHTML = "你已投：<b>跌</b> · 全組共 " + total + " 票";
-          else status.innerHTML = total ? ("全組共 <b>" + total + "</b> 票") : "尚未有票";
-        }
-      }
-      var ovSum = document.querySelector('[data-ov-sum="' + k + '"]');
-      if (ovSum) ovSum.innerHTML = '🐮 <b class="u">' + up + '</b> · 🐻 <b class="d">' + down + '</b>';
-      document.querySelectorAll('.ovbtn[data-company="' + k + '"]').forEach(function (btn) {
-        btn.classList.remove("on");
-        if (my[k] && btn.getAttribute("data-side") === my[k]) btn.classList.add("on");
-      });
-    });
-  }
-
-  async function fetchVotes() {
-    var res = await CmsDb.run(function (client) {
-      return client.from("ipo_votes").select("id,up_votes,down_votes");
-    });
-    if (res.error) {
-      setBar("投票暫時讀不到，畫面仍用上次數字。", true);
-      return;
-    }
-    (res.data || []).forEach(function (row) {
-      counts[row.id] = { up: row.up_votes || 0, down: row.down_votes || 0 };
-    });
-    setBar("");
-    paint();
-  }
-
-  function applyVoteAction(up, down, action) {
-    if (action === "up" || action === "up_from_down") up += 1;
-    if (action === "down" || action === "down_from_up") down += 1;
-    if (action === "undo_up" || action === "down_from_up") up = Math.max(0, up - 1);
-    if (action === "undo_down" || action === "up_from_down") down = Math.max(0, down - 1);
-    return { up: up, down: down };
-  }
-
-  async function castDirect(company, action) {
-    var read = await CmsDb.run(function (client) {
-      return client.from("ipo_votes").select("up_votes,down_votes").eq("id", company).limit(1);
-    });
-    if (read.error) return read;
-    var row = (read.data && read.data[0]) || { up_votes: 0, down_votes: 0 };
-    var next = applyVoteAction(row.up_votes || 0, row.down_votes || 0, action);
-    return CmsDb.run(function (client) {
-      return client.from("ipo_votes").upsert(
-        { id: company, up_votes: next.up, down_votes: next.down },
-        { onConflict: "id" }
-      ).select("up_votes,down_votes");
-    });
-  }
-
-  async function cast(company, side) {
-    if (busy) return;
-    busy = true;
-    document.querySelectorAll(".vbtn, .ovbtn").forEach(function (b) { b.disabled = true; });
-    var my = loadMy();
-    var prev = my[company];
-    try {
-      var action = side;
-      if (prev === side) action = side === "up" ? "undo_up" : "undo_down";
-      else if (prev === "up" && side === "down") action = "down_from_up";
-      else if (prev === "down" && side === "up") action = "up_from_down";
-      var upd = await CmsDb.run(function (client) {
-        return client.rpc("cast_vote", { p_id: company, p_action: action });
-      });
-      if (upd.error && /cast_vote|schema cache|PGRST202|Could not find the function/i.test(upd.error.message || "")) {
-        upd = await castDirect(company, action);
-      }
-      if (upd.error) throw upd.error;
-      var row = Array.isArray(upd.data) ? upd.data[0] : upd.data;
-      if (!row) throw new Error("投票沒有寫入");
-      counts[company] = { up: row.up_votes || 0, down: row.down_votes || 0 };
-      if (prev === side) {
-        delete my[company];
-        toast("已取消");
-      } else {
-        my[company] = side;
-        var nm = (companies.find(function (x) { return x.id === company; }) || {}).name_zh || company;
-        toast((side === "up" ? "📈 升" : "📉 跌") + " · " + nm);
-      }
-      saveMy(my);
-      paint();
-    } catch (e) {
-      toast("同步失敗：" + (e.message || e));
-      setBar("寫入失敗：" + (e.message || e), true);
-    }
-    busy = false;
-    document.querySelectorAll(".vbtn, .ovbtn").forEach(function (b) { b.disabled = false; });
-  }
-
-  function openPanel(id) {
-    var panel = document.getElementById("panel-" + id);
-    if (!panel) return;
-    var was = panel.classList.contains("open");
-    document.querySelectorAll(".ipo-panel.open").forEach(function (p) { p.classList.remove("open"); });
-    document.querySelectorAll(".hero-card.active").forEach(function (c) { c.classList.remove("active"); });
-    if (!was) {
-      panel.classList.add("open");
-      var hero = document.getElementById("hero-" + id);
-      if (hero) hero.classList.add("active");
-      setTimeout(function () { panel.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
-    }
-  }
-
-  function bindUI() {
-    document.querySelectorAll("[data-open]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        openPanel(el.getAttribute("data-open"));
-      });
-    });
-    document.querySelectorAll(".vote-widget").forEach(function (w) {
-      w.querySelectorAll(".vbtn").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.preventDefault(); e.stopPropagation();
-          cast(w.getAttribute("data-company"), btn.getAttribute("data-side"));
-        });
-      });
-    });
-    document.querySelectorAll(".ovbtn").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault(); e.stopPropagation();
-        cast(btn.getAttribute("data-company"), btn.getAttribute("data-side"));
-      });
-    });
-  }
-
-  function normalize(list) {
-    list.forEach(function (c) {
-      if (typeof c.kpis_json === "string") try { c.kpis_json = JSON.parse(c.kpis_json); } catch (e) {}
-      if (typeof c.position_json === "string") try { c.position_json = JSON.parse(c.position_json); } catch (e) {}
-      if (typeof c.pros_json === "string") try { c.pros_json = JSON.parse(c.pros_json); } catch (e) {}
-      if (typeof c.risks_json === "string") try { c.risks_json = JSON.parse(c.risks_json); } catch (e) {}
-      if (typeof c.peer_json === "string") try { c.peer_json = JSON.parse(c.peer_json); } catch (e) {}
-    });
-  }
-
-  function readCache() {
-    try { return JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; }
-  }
-
-  async function init() {
-    setBar("正在載入公司資料…");
-    var res = await CmsDb.run(function (client) {
-      return client.from("ipo_companies").select("*").eq("active", true).order("rank", { ascending: true });
-    });
-    if (res.error) {
-      var cached = readCache();
-      if (cached && cached.list && cached.list.length) {
-        companies = cached.list;
-        normalize(companies);
-        renderPage();
-        setBar("資料庫暫時連不上，先顯示上次成功的內容。正在重試…", true);
-      } else {
-        document.getElementById("app").innerHTML = "<p class=\"loading\">載入失敗：" + esc(res.error.message || res.error) + "<br>請確認已執行 01_schema.sql 與 02_seed.sql。頁面會自動再試。</p>";
-        setBar("載入失敗", true);
-      }
-      setTimeout(init, 8000);
-      return;
-    }
-    companies = res.data || [];
-    if (!companies.length) {
-      document.getElementById("app").innerHTML = "<p class=\"loading\">尚無公司資料。請先在 Supabase 執行 02_seed.sql，或用後台新增。</p>";
-      setBar("無資料", true);
-      return;
-    }
-    normalize(companies);
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ list: companies })); } catch (e) {}
-    renderPage();
-    await fetchVotes();
-    if (!window.__ipoVoteTimer) window.__ipoVoteTimer = setInterval(fetchVotes, 12000);
-  }
-
-  init();
-})();
+    var el = document.getElementById("topMeta");
+    if (el) el.textContent = "過聆訊後新股推薦 · " + ds;
+  })();
 </script>
 </body>
 </html>
-<script async data-explicit-opt-in="true" data-deployment-id="dpl_CfaTpLdQDjQBLWvuNBnwYVy5VpQ6" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
